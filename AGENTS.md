@@ -37,4 +37,4 @@ Resolve your shopping list via MCP `get_catalog(repo_id, shopping_list)`, orient
 
 | Entity ID | Type | Scope | When to Read (Summary) | File |
 | :--- | :--- | :--- | :--- | :--- |
-
+| `brief-declarative-guard-clauses` | `brief` | `global` | Defines the v0.1.0 requirements for @de-braighter/sdk declarative precondition guard clauses (throwWhen and throwUnless) eliminating repetitive if-throw blocks. | [01-declarative-guard-clauses-brief.md](briefs/01-declarative-guard-clauses-brief.md) |
