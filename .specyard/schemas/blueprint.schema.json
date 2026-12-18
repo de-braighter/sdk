@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SpecYard_blueprint",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "status",
+    "summary",
+    "type",
+    "implements"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Globally unique entity identifier"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "deprecated"
+      ],
+      "description": "Lifecycle gate: draft blocks implementation/adoption; active is binding; deprecated redirects"
+    },
+    "scope": {
+      "type": "string",
+      "description": "Glob pattern or domain indicating where this document applies"
+    },
+    "summary": {
+      "type": "string",
+      "description": "1-2 sentence progressive-disclosure summary"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Lowercase kebab-case discovery tags"
+    },
+    "type": {
+      "type": "string",
+      "const": "blueprint",
+      "description": "Option evaluation and concrete technical design"
+    },
+    "implements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Requirement brief IDs fulfilled by this blueprint"
+    },
+    "yard_items": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Closed-world yard item IDs selected for this design"
+    }
+  }
+}

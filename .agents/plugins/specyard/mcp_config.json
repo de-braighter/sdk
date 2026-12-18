@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "specyard": {
+      "url": "https://specyard.de-braighter.cloud/mcp",
+      "headers": {
+        "x-specyard-customer": "sdk",
+        "Authorization": "Bearer ${SPECYARD_SDK_MCP_TOKEN}"
+      }
+    }
+  }
+}

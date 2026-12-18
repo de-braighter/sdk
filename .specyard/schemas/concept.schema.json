@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SpecYard_concept",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "status",
+    "summary",
+    "category",
+    "when_to_use",
+    "when_not_to_use",
+    "cost",
+    "type"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Globally unique entity identifier"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "deprecated"
+      ],
+      "description": "Lifecycle gate: draft blocks implementation/adoption; active is binding; deprecated redirects"
+    },
+    "scope": {
+      "type": "string",
+      "description": "Glob pattern or domain indicating where this document applies"
+    },
+    "summary": {
+      "type": "string",
+      "description": "1-2 sentence progressive-disclosure summary"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Lowercase kebab-case discovery tags"
+    },
+    "version": {
+      "type": "string",
+      "description": "Current semantic version of this yard item"
+    },
+    "extends": {
+      "type": "string",
+      "description": "Base item coordinate id@MAJOR.MINOR.PATCH inherited in a Custom Shop build"
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "default",
+          "description"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "string",
+              "integer",
+              "boolean",
+              "string_array"
+            ],
+            "description": "Expected value type for custom_shop receipt tuning"
+          },
+          "default": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ],
+            "description": "Default parameter value when not tuned in specyard.yaml"
+          },
+          "description": {
+            "type": "string",
+            "description": "Purpose and valid range of this tunable parameter"
+          }
+        }
+      },
+      "description": "Typed tunable parameters configurable under repositories[].custom_shop"
+    },
+    "releases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version",
+          "from_version",
+          "policy",
+          "tier"
+        ],
+        "properties": {
+          "version": {
+            "type": "string",
+            "description": "Target version introduced by this release"
+          },
+          "from_version": {
+            "type": "string",
+            "description": "Preceding version migrated from"
+          },
+          "policy": {
+            "type": "string",
+            "enum": [
+              "mandatory",
+              "optional"
+            ],
+            "description": "Default update urgency for existing adopters"
+          },
+          "deadline": {
+            "type": "string",
+            "description": "Optional grace-period deadline before a mandatory update blocks CI"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "no-op",
+              "deterministic",
+              "hybrid",
+              "ai-guided"
+            ],
+            "description": "Customer-First Migration Rule tier"
+          },
+          "script": {
+            "type": "string",
+            "description": "Relative path inside product box to deterministic migration script"
+          },
+          "guide": {
+            "type": "string",
+            "description": "Relative path inside product box to concise delta migration guide"
+          },
+          "why_not_deterministic": {
+            "type": "string",
+            "description": "Required explanation when tier is ai-guided"
+          }
+        }
+      },
+      "description": "Step-by-step release history and upgrade kit descriptors"
+    },
+    "category": {
+      "type": "string",
+      "description": "Shelf category within the specialist shop"
+    },
+    "when_to_use": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Recommended fit scenarios"
+    },
+    "when_not_to_use": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Anti-fit or wasteful scenarios"
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "complexity",
+        "setup_effort",
+        "operational_overhead",
+        "token_footprint"
+      ],
+      "properties": {
+        "complexity": {
+          "type": "integer",
+          "description": "1-5 cognitive and structural complexity"
+        },
+        "setup_effort": {
+          "type": "integer",
+          "description": "1-5 initial scaffolding effort"
+        },
+        "operational_overhead": {
+          "type": "integer",
+          "description": "1-5 runtime and maintenance burden"
+        },
+        "token_footprint": {
+          "type": "integer",
+          "description": "1-5 context-window cost for AI agents"
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "allowed_stacks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Permitted repository tech stacks (empty allows any stack)"
+        },
+        "allowed_packages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Runtime or dev npm packages authorized by adopting this item"
+        },
+        "min_team_size": {
+          "type": "integer",
+          "description": "Minimum recommended team size"
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Prerequisite yard item IDs required alongside this item"
+        },
+        "conflicts_with": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Mutually incompatible yard item IDs"
+        }
+      }
+    },
+    "replaced_by": {
+      "type": "string",
+      "description": "Successor yard item ID when status is deprecated"
+    },
+    "type": {
+      "type": "string",
+      "const": "concept",
+      "description": "Reusable technical pattern or coding standard datasheet"
+    }
+  }
+}

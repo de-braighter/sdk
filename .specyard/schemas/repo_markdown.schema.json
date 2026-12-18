@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SpecYard_repo_markdown",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "description"
+  ],
+  "properties": {
+    "description": {
+      "type": "string",
+      "description": "Concise purpose of repository or compiler-generated Markdown file"
+    },
+    "generated_by": {
+      "type": "string",
+      "description": "Compiler provenance marker replacing raw HTML comments"
+    }
+  }
+}

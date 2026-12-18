@@ -1,0 +1,58 @@
+name: yardmaster
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: yardmaster-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  yardmaster:
+    name: yardmaster
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@de-braighter"
+
+      - name: Install dependencies cleanly from lockfile
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm ci --no-audit --no-fund
+
+      - name: Run phase-tailored Yardmaster PR gate (pull_request)
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          SPECYARD_SDK_MCP_TOKEN: ${{ secrets.SPECYARD_SDK_MCP_TOKEN }}
+        run: npm run ci-gate -- --base "origin/${{ github.base_ref }}"
+
+      - name: Run full post-merge Yardmaster verification (push to main)
+        if: ${{ github.event_name == 'push' }}
+        env:
+          SPECYARD_SDK_MCP_TOKEN: ${{ secrets.SPECYARD_SDK_MCP_TOKEN }}
+        run: |
+          npm test
+          npm run build
+          npm run validate
+          npm run compile
+          git diff --exit-code

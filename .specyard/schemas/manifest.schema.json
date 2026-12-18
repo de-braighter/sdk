@@ -1,0 +1,502 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SpecYard_manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "workbench",
+    "targets"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": 1,
+      "description": "SpecYard manifest schema version"
+    },
+    "workbench": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "description",
+        "governance",
+        "paths",
+        "repositories"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Workbench identifier"
+        },
+        "description": {
+          "type": "string",
+          "description": "Concise purpose of the workbench"
+        },
+        "governance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode"
+          ],
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "closed-world",
+                "advisory"
+              ]
+            },
+            "on_missing_concept": {
+              "type": "string",
+              "enum": [
+                "escalate-to-human",
+                "warn"
+              ]
+            },
+            "require_active_blueprint": {
+              "type": "boolean"
+            },
+            "require_crm_registration": {
+              "type": "boolean",
+              "description": "Require workbench.crm registration against a GitOps Yard CRM"
+            },
+            "canonical_language": {
+              "type": "string"
+            }
+          }
+        },
+        "paths": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "briefs_dir": {
+              "type": "string"
+            },
+            "blueprints_dir": {
+              "type": "string"
+            },
+            "yardmaster_dir": {
+              "type": "string"
+            }
+          }
+        },
+        "yard": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "type",
+                  "location"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Unique source identifier for provenance tracking"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "path",
+                      "package",
+                      "mcp-http"
+                    ],
+                    "description": "Resolver strategy: local directory path, installed npm package, or remote HTTP MCP server"
+                  },
+                  "location": {
+                    "type": "string",
+                    "description": "Relative filesystem path, npm package name, or HTTP MCP endpoint URL"
+                  },
+                  "token_env": {
+                    "type": "string",
+                    "description": "Optional environment variable holding the Bearer token for mcp-http sources"
+                  }
+                }
+              },
+              "description": "Ordered central yard sources merged prior to the local yard overlay"
+            },
+            "local_dir": {
+              "type": "string",
+              "description": "Local yard directory overlaying central sources"
+            },
+            "disabled_items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Central or local yard item IDs prohibited in this workbench"
+            },
+            "assortment": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [],
+              "properties": {
+                "allowed_sectors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "When non-empty, only products from these sectors are offered (mandatory purchases remain preserved)"
+                },
+                "disabled_sectors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Sectors explicitly hidden and prohibited for this project or repository"
+                },
+                "allowed_shops": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "When non-empty, only products from these <sector>/<shop> storefronts are offered"
+                },
+                "disabled_shops": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Specialist <sector>/<shop> storefronts explicitly hidden and prohibited"
+                },
+                "allowed_items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "When non-empty, only these Yard item IDs are offered (mandatory purchases remain preserved)"
+                },
+                "disabled_items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Specific Yard item IDs explicitly hidden and prohibited"
+                }
+              },
+              "description": "Optional project-wide assortment allow/blocklist narrowing offered Yard sectors, shops, and items"
+            },
+            "mandatory_purchases": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "shop",
+                  "must_adopt"
+                ],
+                "properties": {
+                  "shop": {
+                    "type": "string",
+                    "description": "Two-level <sector>/<shop> identifier owning the mandatory items"
+                  },
+                  "must_adopt": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Yard item coordinates (id or id@version) bundled onto matching carts"
+                  },
+                  "applies_to_stacks": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Optional stack filter; when empty, applies unconditionally"
+                  }
+                }
+              },
+              "description": "Project-wide mandatory shop purchases bundled onto matching repositories"
+            }
+          }
+        },
+        "crm": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "customer_id",
+            "source"
+          ],
+          "properties": {
+            "customer_id": {
+              "type": "string",
+              "description": "Registered customer ID matching customers/<customer_id>.yaml in Yard CRM"
+            },
+            "source": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "type",
+                "location"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Unique source identifier for provenance tracking"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "path",
+                    "package",
+                    "mcp-http"
+                  ],
+                  "description": "Resolver strategy: local directory path, installed npm package, or remote HTTP MCP server"
+                },
+                "location": {
+                  "type": "string",
+                  "description": "Relative filesystem path, npm package name, or HTTP MCP endpoint URL"
+                },
+                "token_env": {
+                  "type": "string",
+                  "description": "Optional environment variable holding the Bearer token for mcp-http sources"
+                }
+              },
+              "description": "Filesystem path or npm package locating the GitOps Yard CRM repository"
+            }
+          },
+          "description": "Optional GitOps Yard CRM connection for customer receipt sync and override approvals"
+        },
+        "mcp": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "command": {
+              "type": "string"
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "url": {
+              "type": "string",
+              "description": "Optional central Streamable HTTP MCP endpoint URL overriding local stdio spawning"
+            },
+            "customer_id": {
+              "type": "string",
+              "description": "Optional registered customer ID sent via x-specyard-customer header for central HTTP MCP"
+            },
+            "auth_token_env": {
+              "type": "string",
+              "description": "Optional environment variable name supplying the customer Bearer token for central HTTP MCP"
+            }
+          }
+        },
+        "repositories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "path",
+              "role",
+              "stack"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Unique repository identifier within the workbench"
+              },
+              "path": {
+                "type": "string",
+                "description": "Relative path from workbench root to repository"
+              },
+              "role": {
+                "type": "string",
+                "description": "Architectural responsibility of this repository"
+              },
+              "stack": {
+                "type": "string",
+                "description": "Primary technology stack identifier (e.g. typescript-node)"
+              },
+              "mandatory_purchases": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "shop",
+                    "must_adopt"
+                  ],
+                  "properties": {
+                    "shop": {
+                      "type": "string",
+                      "description": "Two-level <sector>/<shop> identifier owning the mandatory items"
+                    },
+                    "must_adopt": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Yard item coordinates (id or id@version) bundled onto matching carts"
+                    },
+                    "applies_to_stacks": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Optional stack filter; when empty, applies unconditionally"
+                    }
+                  }
+                },
+                "description": "Repository-specific mandatory shop purchases"
+              },
+              "adopted": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Approved yard receipt listing active items as id@version coordinates"
+              },
+              "custom_shop": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    ]
+                  }
+                },
+                "description": "Per-item Custom Shop parameter overrides for this repository"
+              },
+              "assortment": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {
+                  "allowed_sectors": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "When non-empty, only products from these sectors are offered (mandatory purchases remain preserved)"
+                  },
+                  "disabled_sectors": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Sectors explicitly hidden and prohibited for this project or repository"
+                  },
+                  "allowed_shops": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "When non-empty, only products from these <sector>/<shop> storefronts are offered"
+                  },
+                  "disabled_shops": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Specialist <sector>/<shop> storefronts explicitly hidden and prohibited"
+                  },
+                  "allowed_items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "When non-empty, only these Yard item IDs are offered (mandatory purchases remain preserved)"
+                  },
+                  "disabled_items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Specific Yard item IDs explicitly hidden and prohibited"
+                  }
+                },
+                "description": "Optional repository-level assortment allow/blocklist narrowing offered Yard products"
+              },
+              "emit_pointer": {
+                "type": "boolean",
+                "description": "Emit a lightweight AGENTS.md pointer inside external sub-repositories"
+              }
+            }
+          }
+        }
+      }
+    },
+    "targets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "agents_md_output": {
+          "type": "string"
+        },
+        "antigravity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "plugin_dir": {
+              "type": "string"
+            }
+          }
+        },
+        "claude": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "instructions_output": {
+              "type": "string"
+            },
+            "mcp_config_output": {
+              "type": "string"
+            }
+          }
+        },
+        "codex": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "mcp_config_output": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

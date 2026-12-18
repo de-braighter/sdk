@@ -1,0 +1,89 @@
+version: 1
+
+workbench:
+  name: sdk
+  description: >-
+    Zero-dependency TypeScript Common SDK (@de-braighter/sdk) providing
+    declarative guard clauses and shared runtime primitives.
+  governance:
+    mode: closed-world
+    on_missing_concept: escalate-to-human
+    require_active_blueprint: true
+    canonical_language: en
+  paths:
+    briefs_dir: ./briefs
+    blueprints_dir: ./blueprints
+    yardmaster_dir: ./yardmaster
+  yard:
+    sources:
+      - id: central
+        type: mcp-http
+        location: https://specyard.de-braighter.cloud/mcp
+        token_env: SPECYARD_SDK_MCP_TOKEN
+    local_dir: ./yard
+    disabled_items: []
+    mandatory_purchases:
+      - shop: ai-engineering/agent-security
+        must_adopt:
+          - concept-agent-security-boundaries@1.0.0
+      - shop: ai-engineering/agent-skills
+        must_adopt:
+          - concept-portable-agent-skills@1.1.0
+      - shop: ai-engineering/context-authoring
+        must_adopt:
+          - concept-ai-first-markdown@1.0.0
+          - concept-ubiquitous-language-glossary@1.0.0
+      - shop: software-engineering/code-readability
+        must_adopt:
+          - concept-readable-code-and-naming@1.1.0
+      - shop: software-engineering/security-boundaries
+        must_adopt:
+          - concept-safe-execution-and-boundaries@1.1.0
+      - shop: software-engineering/typescript-coding
+        must_adopt:
+          - concept-strict-modular-typescript@1.0.0
+        applies_to_stacks:
+          - typescript-node
+      - shop: software-engineering/delivery-governance
+        must_adopt:
+          - concept-github-squash-delivery@1.1.0
+  mcp:
+    url: https://specyard.de-braighter.cloud/mcp
+    customer_id: sdk
+    auth_token_env: SPECYARD_SDK_MCP_TOKEN
+  repositories:
+    - id: sdk-core
+      path: .
+      role: >-
+        Zero-dependency TypeScript Common SDK providing declarative guard
+        clauses and shared domain primitives.
+      stack: typescript-node
+      mandatory_purchases:
+        - shop: software-engineering/automated-testing
+          must_adopt:
+            - concept-node-native-testing@1.0.0
+      adopted:
+        - concept-agent-security-boundaries@1.0.0
+        - concept-portable-agent-skills@1.1.0
+        - concept-ai-first-markdown@1.0.0
+        - concept-ubiquitous-language-glossary@1.0.0
+        - concept-readable-code-and-naming@1.1.0
+        - concept-safe-execution-and-boundaries@1.1.0
+        - concept-strict-modular-typescript@1.0.0
+        - concept-node-native-testing@1.0.0
+        - concept-architectural-fitness-functions@1.0.0
+        - concept-github-squash-delivery@1.1.0
+      emit_pointer: false
+
+targets:
+  agents_md_output: AGENTS.md
+  antigravity:
+    enabled: true
+    plugin_dir: .agents/plugins/specyard
+  claude:
+    enabled: true
+    instructions_output: CLAUDE.md
+    mcp_config_output: .mcp.json
+  codex:
+    enabled: true
+    mcp_config_output: .codex/config.toml

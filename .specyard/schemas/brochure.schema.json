@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SpecYard_brochure",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "status",
+    "item_id",
+    "tagline",
+    "headline",
+    "summary",
+    "target_audience",
+    "highlights"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Globally unique brochure identifier (for example brochure-strict-modular-typescript)"
+    },
+    "type": {
+      "type": "string",
+      "const": "brochure",
+      "description": "Human-facing Product Box showcase isolated from AI agent context windows"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "deprecated"
+      ],
+      "description": "Lifecycle status of the human-facing Product Box brochure document"
+    },
+    "item_id": {
+      "type": "string",
+      "description": "Sibling Product Box datasheet id showcased by this brochure"
+    },
+    "tagline": {
+      "type": "string",
+      "description": "Crisp one-line positioning hook for the Product Box"
+    },
+    "headline": {
+      "type": "string",
+      "description": "Primary business and engineering value outcome"
+    },
+    "summary": {
+      "type": "string",
+      "description": "1-2 sentence progressive-disclosure summary"
+    },
+    "target_audience": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Human stakeholder roles served by this Product Box"
+    },
+    "highlights": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Scannable value bullets showcased in the HTML showroom"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Lowercase kebab-case discovery tags"
+    }
+  }
+}

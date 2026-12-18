@@ -1,0 +1,12 @@
+version: 1
+
+terms:
+  - term: guard-clause
+    definition: "A declarative precondition helper (throwWhen or throwUnless) that aborts execution with a structured Error when an invariant fails."
+    forbidden_synonyms:
+      - bailout-helper
+      - panic-macro
+  - term: error-supplier
+    definition: "An Error instance or zero-argument factory (() => Error) evaluated lazily only when a guard condition triggers."
+    forbidden_synonyms:
+      - exception-thunk
