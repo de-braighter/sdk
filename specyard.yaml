@@ -1,4 +1,4 @@
-version: 1
+﻿version: 1
 
 workbench:
   name: sdk
@@ -49,7 +49,6 @@ workbench:
           - concept-github-squash-delivery@1.1.0
   mcp:
     url: https://specyard.de-braighter.cloud/mcp
-    customer_id: sdk
     auth_token_env: SPECYARD_SDK_MCP_TOKEN
   repositories:
     - id: sdk-core
@@ -85,5 +84,5 @@ targets:
     instructions_output: CLAUDE.md
     mcp_config_output: .mcp.json
   codex:
-    enabled: true
+    enabled: false
     mcp_config_output: .codex/config.toml
