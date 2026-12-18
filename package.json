@@ -8,8 +8,12 @@
   },
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "types": "./dist/core/guards.d.ts",
+      "import": "./dist/core/guards.js"
+    },
+    "./guards": {
+      "types": "./dist/core/guards.d.ts",
+      "import": "./dist/core/guards.js"
     }
   },
   "files": [
