@@ -54,8 +54,11 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm publish
 
-      - name: Create GitHub Release (tag release)
+      - name: Create GitHub Release with verified npm tarball (tag release)
         if: ${{ startsWith(github.ref, 'refs/tags/v') && github.event.inputs.dry_run != 'true' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release create "${GITHUB_REF_NAME}" --generate-notes --verify-tag
+        run: |
+          TARBALL="$(npm pack --silent)"
+          sha256sum "${TARBALL}" > "${TARBALL}.sha256"
+          gh release create "${GITHUB_REF_NAME}" "${TARBALL}" "${TARBALL}.sha256" --generate-notes --verify-tag
