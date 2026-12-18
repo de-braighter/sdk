@@ -21,6 +21,9 @@ jobs:
     if: ${{ !github.event.pull_request.draft }}
     runs-on: ${{ vars.RUNS_ON || 'ubuntu-latest' }}
     timeout-minutes: 10
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SPECYARD_SDK_MCP_TOKEN: ${{ secrets.SPECYARD_SDK_MCP_TOKEN }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -34,8 +37,6 @@ jobs:
           scope: "@de-braighter"
 
       - name: Install dependencies cleanly from lockfile
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm ci --no-audit --no-fund
 
       - name: Run phase-tailored Yardmaster PR gate (pull_request)
@@ -43,13 +44,10 @@ jobs:
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
           PR_BODY: ${{ github.event.pull_request.body }}
-          SPECYARD_SDK_MCP_TOKEN: ${{ secrets.SPECYARD_SDK_MCP_TOKEN }}
         run: npm run ci-gate -- --base "origin/${{ github.base_ref }}"
 
       - name: Run full post-merge Yardmaster verification (push to main)
         if: ${{ github.event_name == 'push' }}
-        env:
-          SPECYARD_SDK_MCP_TOKEN: ${{ secrets.SPECYARD_SDK_MCP_TOKEN }}
         run: |
           npm test
           npm run build
