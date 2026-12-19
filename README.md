@@ -11,7 +11,7 @@ Zero-dependency TypeScript Common SDK for `de-braighter` repositories, governed 
 Install directly from the verified public GitHub Release tarball (zero registry tokens required in CI, Docker builds, or pull-GitOps VMs):
 
 ```bash
-npm install https://github.com/de-braighter/sdk/releases/download/v0.1.0/de-braighter-sdk-0.1.0.tgz
+npm install https://github.com/de-braighter/sdk/releases/download/v0.1.1/de-braighter-sdk-0.1.1.tgz
 ```
 
 ## Guard Clauses (`throwWhen` & `throwUnless`)
