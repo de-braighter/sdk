@@ -1,6 +1,6 @@
 {
   "name": "@de-braighter/sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency TypeScript Common SDK providing declarative guard clauses and shared primitives.",
   "type": "module",
   "publishConfig": {
